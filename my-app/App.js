@@ -4,22 +4,11 @@ import { Card, Title, Paragraph } from "react-native-paper";
 import listPokemonsData from "./data/pokemon";
 import AjoutPokemon from "./Ajout-pokemon.composant";
 
-const AJOUTER_POKEMON = "AJOUTER_POKEMON";
-
-// Reducer pour gérer la liste des pokémons
-function reducer(state, action) {
-  switch (action.type) {
-    case AJOUTER_POKEMON:
-      return [action.payload, ...state];
-    default:
-      return state;
-  }
-}
+// Import du reducer et des actions
+import { dataReducer, AJOUTER_POKEMON } from "./reducers/dataReducers";
 
 export default function App() {
-  const [pokemons, dispatch] = useReducer(reducer, listPokemonsData);
-
-  // Fonction passée au composant AjoutPokemon
+  const [pokemons, dispatch] = useReducer(dataReducer, listPokemonsData);
   const handleAddPokemon = (nouveauPokemon) => {
     dispatch({ type: AJOUTER_POKEMON, payload: nouveauPokemon });
   };
