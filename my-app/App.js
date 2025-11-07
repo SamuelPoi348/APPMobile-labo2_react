@@ -1,17 +1,24 @@
 import React, { useState } from "react";
-import { StyleSheet, SafeAreaView, StatusBar } from "react-native";
+import { SafeAreaView, StyleSheet, StatusBar, ScrollView } from "react-native";
 import { Card, Title, Paragraph } from "react-native-paper";
-import listPokemonsData from "./data/pokemon"; // tableau initial
+import listPokemonsData from "./data/pokemon";
+import AjoutPokemon from "./Ajout-pokemon.composant"; // importer le composant
 
 export default function App() {
-  // ✅ On crée un state pour la liste des pokémons
   const [pokemons, setPokemons] = useState(listPokemonsData);
 
-  const pokemon = pokemons[0]; // on affiche le premier Pokémon pour l'exercice
+  const handleAddPokemon = (nouveauPokemon) => {
+    setPokemons([nouveauPokemon, ...pokemons]); // ajoute en début de liste
+  };
 
   return (
     <SafeAreaView style={styles.container}>
-      <InfoPokemon pokemon={pokemon} />
+      <ScrollView>
+        <AjoutPokemon onAdd={handleAddPokemon} />
+        {pokemons.map((pokemon) => (
+          <InfoPokemon key={pokemon.id} pokemon={pokemon} />
+        ))}
+      </ScrollView>
     </SafeAreaView>
   );
 }
@@ -38,11 +45,10 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingTop: StatusBar.currentHeight || 0,
     backgroundColor: "#f4f4f4",
-    justifyContent: "center",
-    alignItems: "center",
   },
   card: {
     width: 300,
     margin: 20,
+    alignSelf: "center",
   },
 });
